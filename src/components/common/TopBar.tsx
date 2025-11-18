@@ -1,17 +1,14 @@
 import { Logo } from './Logo';
-import logo from '../../../src/assets/images/logo.svg';
-import moon from '../../../src/assets/images/icon-moon.svg';
-import sun from '../../../src/assets/images/icon-sun.svg';
-import { useState } from 'react';
+import logo from '/images/logo.svg';
+import moon from '/images/icon-moon.svg';
+import sun from '/images/icon-sun.svg';
+import useTheme from '../../hooks/useThemeContext';
 
 export default function TopBar() {
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
-  const handleToggleDarkMode = () => {
-    setIsDarkMode(!isDarkMode);
-  };
+  const { isDarkMode, handleToggleDarkMode } = useTheme();
   return (
-    <div className="bg-body flex   justify-between items-center px-4 py-3 rounded-2xl">
-      <Logo size="xl" className="object-cover" src={logo} />
+    <div className="bg-body transition-colors duration-300 dark:bg-neutral-800 flex   justify-between items-center px-4 py-3 rounded-2xl">
+      <Logo size="xl" className="object-cover fill " src={logo} />
       <button
         onClick={handleToggleDarkMode}
         className={`${

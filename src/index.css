@@ -61,15 +61,25 @@
   --color-dark-gradient: linear-gradient(180deg, #04091b 0%, #091540 100%);
 }
 
+/* Enable class-based dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* Override to use class-based dark mode instead of media query */
+@variant dark (&:where(.dark, .dark *));
+
 @layer base {
   /* Apply base font */
   html,
   body {
-    @apply text-base font-sans;
+    @apply text-base font-sans text-neutral-900;
   }
 
   h1 {
-    @apply text-xl;
+    @apply text-xl font-bold;
   }
 
   h2 {
@@ -79,5 +89,11 @@
   button {
     cursor: pointer;
     background: none;
+  }
+}
+
+@layer components {
+  .activity-btn {
+    @apply capitalize transition-colors duration-300 border-neutral-200 rounded-full bg-body dark:text-body dark:bg-neutral-700 px-5 text-lg;
   }
 }
