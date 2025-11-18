@@ -1,1 +1,62 @@
 @import 'tailwindcss';
+
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('../src//assets/fonts/NotoSans_Condensed-Medium.ttf')
+    format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('../src/assets/fonts/NotoSans_Condensed-Regular.ttf')
+    format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('../src/assets/fonts/NotoSans_ExtraCondensed-Bold.ttf');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@theme {
+  --color--neutral-900: #f91540;
+  --color--neutral-800: #202535;
+  --color--neutral-700: #2f364b;
+  --color--neutral-600: #535868;
+  --color--neutral-300: #c6c6c6;
+  --color--neutral-200: #d6e2f5;
+  --color--neutral-100: #eee;
+  --color--neutral-0: #fbfdfe;
+
+  --color--red-400: #f25c54;
+  --color--red-500: #de4840;
+  --color--red-700: #c7231a;
+
+  --text-xl: 2.125rem;
+  --text-lg: 1.25rem;
+
+  --font-sans: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* Gradient */
+  --light-gradient: linear-gradient(180deg, #ebf2fc 0%, #eefbf9 100%);
+  --dark-gradient: linear-gradient(180deg, #04091b 0%, #091540 100%);
+}
+
+@layer base {
+  /* Apply base font */
+  html,
+  body {
+    @apply text-base font-sans;
+  }
+
+  h1 {
+    @apply text-xl;
+  }
+}
